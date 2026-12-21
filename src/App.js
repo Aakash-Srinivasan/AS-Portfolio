@@ -1,86 +1,44 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
-import Particle from "./components/Particle";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import ScrollReveal from "./components/ScrollReveal";
-import FloatingCTA from "./components/FloatingCTA";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import Articles from "./components/Articles/Articles";
+import React, { lazy } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
 
-function App() {
-  const [load, upadateLoad] = useState(true);
+// Everything except the landing page is split into its own chunk so the first
+// load only downloads what the home page needs.
+const Experience = lazy(() => import("./pages/Experience"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const TeleMedixPage = lazy(() => import("./pages/TeleMedixPage"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const CaseStudyDetail = lazy(() => import("./pages/CaseStudyDetail"));
+const EngineeringLab = lazy(() => import("./pages/EngineeringLab"));
+const Articles = lazy(() => import("./pages/Articles"));
+const Resume = lazy(() => import("./pages/Resume"));
+const Contact = lazy(() => import("./pages/Contact"));
+const About = lazy(() => import("./pages/About"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-  // Waits for the page to actually finish loading (not a fixed delay), with
-  // a short minimum so the preloader doesn't flash on an instant/cached
-  // load, and a safety cap in case `load` is held up by a slow resource.
-  useEffect(() => {
-    let minTimeElapsed = false;
-    let pageLoaded = document.readyState === "complete";
-
-    const tryHide = () => {
-      if (minTimeElapsed && pageLoaded) upadateLoad(false);
-    };
-
-    const minTimer = setTimeout(() => {
-      minTimeElapsed = true;
-      tryHide();
-    }, 400);
-
-    const onLoad = () => {
-      pageLoaded = true;
-      tryHide();
-    };
-
-    if (pageLoaded) {
-      onLoad();
-    } else {
-      window.addEventListener("load", onLoad);
-    }
-
-    const maxTimer = setTimeout(() => upadateLoad(false), 4000);
-
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(maxTimer);
-      window.removeEventListener("load", onLoad);
-    };
-  }, []);
-
+export default function App() {
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Particle />
-        <Navbar />
-        <ScrollToTop />
-        <ScrollReveal />
-        <FloatingCTA />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/articles" element={<Articles />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="experience" element={<Experience />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="projects/telemedix" element={<TeleMedixPage />} />
+          <Route path="projects/:slug" element={<ProjectDetail />} />
+          <Route path="case-studies" element={<CaseStudies />} />
+          <Route path="case-studies/:slug" element={<CaseStudyDetail />} />
+          <Route path="engineering-lab" element={<EngineeringLab />} />
+          <Route path="articles" element={<Articles />} />
+          <Route path="resume" element={<Resume />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="about" element={<About />} />
+          <Route path="project" element={<Navigate to="/projects" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;

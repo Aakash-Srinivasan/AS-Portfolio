@@ -1,0 +1,163 @@
+{
+  "siteUrl": "https://aakash-srinivasan.netlify.app",
+  "siteName": "Aakash Srinivasan",
+  "defaultImage": "/og-image.png",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Aakash Srinivasan | React Native Mobile Engineer",
+      "description": "React Native Mobile Engineer with 3 years of software experience, including 2.5+ years of React Native: healthcare apps, AI integration, and native SDKs.",
+      "priority": "1.0"
+    },
+    {
+      "path": "/experience",
+      "title": "Experience | Aakash Srinivasan",
+      "description": "Experience of Aakash Srinivasan: React Native Developer at App Innovation Technologies and Plattr Tech Studio, plus earlier full stack and intern roles.",
+      "priority": "0.8"
+    },
+    {
+      "path": "/projects",
+      "title": "Projects | Aakash Srinivasan",
+      "description": "Enterprise, client, and personal mobile projects by Aakash Srinivasan, including TeleMedix, Actavivo, Pro Scanner, and technical experiments.",
+      "priority": "0.9"
+    },
+    {
+      "path": "/projects/telemedix",
+      "title": "TeleMedix: AI-enabled Digital Healthcare Platform | Aakash Srinivasan",
+      "description": "TeleMedix case study: my contribution to an AI-enabled digital healthcare mobile platform, covering telehealth, medical records, payments, and releases.",
+      "priority": "0.9"
+    },
+    {
+      "path": "/projects/actavivo",
+      "title": "Actavivo: Team Communication App | Aakash Srinivasan",
+      "description": "Actavivo is a team communication app for sports clubs, groups, and organizations. Read about my contribution as a React Native developer.",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/block-management-system",
+      "title": "Block Management System | Aakash Srinivasan",
+      "description": "A railway block management app with an approval workflow, push notifications, and real-time updates, later extended into a task management system.",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/subscription-management",
+      "title": "Subscription Management | Aakash Srinivasan",
+      "description": "A mobile app helping small businesses manage customer subscriptions with image uploads, user management, and REST API sync.",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/wim-cart",
+      "title": "Wim Cart: E-commerce Mobile App | Aakash Srinivasan",
+      "description": "A complete e-commerce mobile app with product listings, cart, order tracking, map-pin delivery selection, and user authentication.",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/pro-scanner-lite",
+      "title": "Pro Scanner Lite: Offline Document Scanner | Aakash Srinivasan",
+      "description": "An offline document scanner built with bare React Native that converts camera and gallery photos into PDF documents.",
+      "priority": "0.6"
+    },
+    {
+      "path": "/projects/pro-scanner",
+      "title": "Pro Scanner: Full-featured Document Scanner | Aakash Srinivasan",
+      "description": "A document scanner built entirely on Expo with perspective correction, filters, multi-page management, e-signature, and on-device PDF rendering.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/projects/cupids-lab",
+      "title": "Cupid's Lab | Aakash Srinivasan",
+      "description": "A playful React Native and Expo app of lighthearted relationship games, built to explore an expressive, personality-driven UI.",
+      "priority": "0.5"
+    },
+    {
+      "path": "/projects/drafter",
+      "title": "Drafter: Dynamic Notes App | Aakash Srinivasan",
+      "description": "A local notes app built with Expo featuring full CRUD, animated light and dark themes, custom fonts, and voice playback.",
+      "priority": "0.5"
+    },
+    {
+      "path": "/projects/healtime",
+      "title": "HealTime: Medication Reminders | Aakash Srinivasan",
+      "description": "A React Native medication reminder app with dose tracking and snooze options, covered by Maestro automation tests.",
+      "priority": "0.5"
+    },
+    {
+      "path": "/projects/expense-tracker",
+      "title": "Expense Tracker: Offline-First React Native App | Aakash Srinivasan",
+      "description": "Expense Tracker, a personal React Native project that works offline and syncs when back online, built with SQLite, Drizzle ORM, and Supabase.",
+      "priority": "0.5"
+    },
+    {
+      "path": "/projects/swipes",
+      "title": "Swipes: Gesture and Animation Experiment | Aakash Srinivasan",
+      "description": "A Tinder-style swipe interface built with React Native Reanimated 3 to explore smooth, gesture-driven interaction.",
+      "priority": "0.5"
+    },
+    {
+      "path": "/case-studies",
+      "title": "Engineering Case Studies | Aakash Srinivasan",
+      "description": "Five mobile engineering case studies on dynamic AI interfaces, mobile security, native payments, build automation, and healthcare data.",
+      "priority": "0.9"
+    },
+    {
+      "path": "/case-studies/dynamic-ai-ui",
+      "title": "Dynamic AI-Driven Mobile Interfaces | Case Study",
+      "description": "How structured AI responses can be validated and rendered as native mobile UI using a component registry, with loading, error, and empty states.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/case-studies/mobile-security",
+      "title": "Securing a Healthcare Mobile Application | Case Study",
+      "description": "Biometric and PIN protection, secure storage, session and inactivity management, and MobSF security analysis in a healthcare mobile app.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/case-studies/native-payment-integration",
+      "title": "Cross-Platform Native Payment Integration | Case Study",
+      "description": "Integrating a native payment SDK on iOS and Android with tokenization, wallet configuration, backend coordination, and build troubleshooting.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/case-studies/mobile-build-automation",
+      "title": "React Native QA Build Automation | Case Study",
+      "description": "Fastlane and GitHub Actions workflows for signed Android QA builds, with secure configuration and Firebase App Distribution setup.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/case-studies/healthcare-data-management",
+      "title": "Handling Complex Healthcare Data | Case Study",
+      "description": "Rendering structured clinical records on mobile with pagination, filtering, validation, and tolerance for incomplete API responses.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/engineering-lab",
+      "title": "Engineering Lab | Aakash Srinivasan",
+      "description": "Interactive browser demonstrations of mobile engineering techniques: document processing, gestures, offline-first sync, and automated testing.",
+      "priority": "0.8"
+    },
+    {
+      "path": "/articles",
+      "title": "Articles | Aakash Srinivasan",
+      "description": "Technical articles on React Native, offline-first architecture, Reanimated animations, Expo notifications, and Maestro automation testing.",
+      "priority": "0.8"
+    },
+    {
+      "path": "/resume",
+      "title": "Resume | Aakash Srinivasan",
+      "description": "Resume of Aakash Srinivasan, React Native Mobile Engineer: experience, technical expertise, featured projects, and education.",
+      "priority": "0.8"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact | Aakash Srinivasan",
+      "description": "Get in touch with Aakash Srinivasan, a React Native Mobile Engineer available for new professional opportunities.",
+      "priority": "0.7"
+    },
+    {
+      "path": "/about",
+      "title": "About | Aakash Srinivasan",
+      "description": "Background, education, and technical expertise of Aakash Srinivasan, a React Native Mobile Engineer based in Tamil Nadu, India.",
+      "priority": "0.6"
+    }
+  ]
+}

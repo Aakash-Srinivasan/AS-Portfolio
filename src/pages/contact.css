@@ -1,0 +1,67 @@
+.contact-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.contact-primary__icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.contact-primary__address {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 3.4vw, 1.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-primary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.contact-list svg {
+  flex: none;
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.contact-list h2 {
+  margin-bottom: 0.15rem;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-list p {
+  margin: 0;
+}
+
+.contact-list a {
+  overflow-wrap: anywhere;
+}

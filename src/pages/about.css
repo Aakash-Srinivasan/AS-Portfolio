@@ -1,0 +1,203 @@
+.about-intro {
+  display: grid;
+  gap: 1.75rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+@media (min-width: 860px) {
+  .about-intro {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-portrait {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+}
+
+.about-portrait {
+  margin: 0;
+  max-width: 280px;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow-raised);
+}
+
+.about-portrait figcaption {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.9rem;
+}
+
+.about-portrait figcaption span {
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.about-facts {
+  display: grid;
+  gap: 0.75rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.about-facts dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-facts dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+}
+
+.expertise-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.activity-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.activity-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-l);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-card);
+}
+
+.activity-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.activity-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-m);
+  background: rgba(124, 58, 237, 0.22);
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+.activity-card__titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.activity-card__titles h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+}
+
+.activity-card__titles p {
+  margin: 0.1rem 0 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.activity-card__badge {
+  flex: none;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.activity-card__badge--professional {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+}
+
+.activity {
+  min-height: 150px;
+  overflow-x: auto;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.activity-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.activity-card__link:hover {
+  border-color: var(--border-accent);
+  background: var(--surface);
+}
+
+.activity-note {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 520px) {
+  .activity-card__head {
+    flex-wrap: wrap;
+  }
+
+  .activity-card__icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.github-calendar {
+  min-width: 0;
+}
+
+/* Dark-theme calendar: readable labels, muted empty cells, visible legend. */
+.github-calendar {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+}
+
+.github-calendar svg {
+  max-width: 100%;
+}
+
+.github-calendar text {
+  fill: var(--text-secondary);
+}
+
+.github-calendar rect[fill="#2a2040"] {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1px;
+}

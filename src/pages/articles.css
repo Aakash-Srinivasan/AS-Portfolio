@@ -1,0 +1,19 @@
+.planned {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-m);
+}
+
+.planned__list {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  color: var(--text-secondary);
+}
+
+.planned__list li::before {
+  content: "- ";
+  color: var(--text-muted);
+}

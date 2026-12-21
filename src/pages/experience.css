@@ -1,0 +1,161 @@
+.timeline {
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 1.75rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), rgba(199, 112, 240, 0.1));
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.7rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-void);
+  box-shadow: 0 0 0 2px var(--accent-strong);
+}
+
+.timeline__marker--minor {
+  background: var(--bg-deep);
+  box-shadow: 0 0 0 2px var(--border-accent);
+}
+
+.timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline__role {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  margin-bottom: 0.25rem;
+}
+
+.timeline__company {
+  margin: 0;
+  font-weight: 500;
+}
+
+.company-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-soft);
+}
+
+.timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.timeline__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.timeline__summary {
+  color: var(--text-secondary);
+}
+
+.timeline__subhead {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.timeline__card--minor {
+  padding-block: 1.1rem;
+}
+
+.timeline__card--minor .timeline__role {
+  font-size: 1.05rem;
+}
+
+.timeline__card--minor .timeline__summary {
+  margin-bottom: 0;
+}
+
+.page-actions {
+  margin-top: 2.5rem;
+}
+
+.timeline__employer {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+}
+
+.timeline__span {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.role {
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.role__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.role__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.role__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.timeline__card--minor .role {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.education {
+  margin-top: 2.5rem;
+}
+
+.education__title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aakash Srinivasan",
+  "jobTitle": "React Native Mobile Engineer",
+  "url": "https://aakash-srinivasan.netlify.app/",
+  "description": "React Native Mobile Engineer with 3 years of software experience, including 2.5+ years of React Native: healthcare apps, AI integration, and native SDKs.",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "App Innovation Technologies",
+    "url": "https://www.aitechindia.com"
+  },
+  "knowsAbout": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "iOS development",
+    "Android development",
+    "Mobile security",
+    "Mobile DevOps"
+  ],
+  "sameAs": [
+    "https://github.com/Aakash-Srinivasan",
+    "https://www.linkedin.com/in/aakash-srinivasan-9258b2257/",
+    "https://medium.com/@aakash4367595"
+  ]
+}
