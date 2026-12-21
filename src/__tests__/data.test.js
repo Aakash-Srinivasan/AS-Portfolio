@@ -4,7 +4,7 @@ import { profile } from "../data/profile";
 import { projects, clientProjects, personalProjects } from "../data/projects";
 import { articles, ARTICLE_CATEGORIES, plannedArticleTopics } from "../data/articles";
 import { caseStudies } from "../data/caseStudies";
-import { experience, allRoles } from "../data/experience";
+import { experience, allRoles, fullTimeRoles, fullTimeMonthsAsOf } from "../data/experience";
 import { labEntries } from "../data/lab";
 import { skillGroups } from "../data/skills";
 import { telemedix } from "../data/telemedix";
@@ -69,9 +69,13 @@ describe("portfolio content", () => {
   });
 
   test("experience figures match the owner-supplied totals", () => {
-    expect(profile.experienceYears).toEqual({ professional: "3", reactNative: "2.5+" });
+    expect(profile.experienceYears).toEqual({
+      professional: "Nearly 3",
+      professionalInline: "nearly 3",
+      reactNative: "2.5+",
+    });
     const byId = Object.fromEntries(heroStats.map((stat) => [stat.id, stat.value]));
-    expect(byId.experience).toBe("3");
+    expect(byId.experience).toBe("Nearly 3");
     expect(byId["react-native"]).toBe("2.5+");
   });
 
@@ -163,19 +167,86 @@ describe("portfolio content", () => {
 describe("employment history", () => {
   test("matches the owner-supplied roles and dates, most recent first", () => {
     expect(
-      allRoles.map((role) => [role.company.name, role.title, role.period, role.location])
+      allRoles.map((role) => [
+        role.company.name,
+        role.title,
+        role.type,
+        role.period,
+        role.location,
+      ])
     ).toEqual([
-      ["App Innovation Technologies", "React Native Developer", "May 2025 - Present", "Coimbatore"],
-      ["Plattr Tech Studio", "React Native Developer", "June 2024 - May 2025", "Madurai"],
-      ["Plattr Tech Studio", "Full Stack Developer", "December 2023 - June 2024", "Remote"],
-      ["PRATIAN Technologies", "Intern", "July 2023 - December 2023", "Bengaluru"],
+      [
+        "App Innovation Technologies",
+        "React Native Developer",
+        "Full-time",
+        "May 2025 - Present",
+        "Coimbatore, Tamil Nadu, India",
+      ],
+      [
+        "Plattr Tech Studio",
+        "React Native Developer",
+        "Full-time",
+        "January 2024 - May 2025",
+        "Madurai, Tamil Nadu, India",
+      ],
+      [
+        "PRATIAN Technologies",
+        "Software Development Intern",
+        "Internship",
+        "June 2023 - December 2023",
+        "Bengaluru, Karnataka, India",
+      ],
     ]);
   });
 
-  test("both Plattr roles sit under one organization", () => {
+  test("Plattr is a single employment entry with one role", () => {
     const plattr = experience.filter((employer) => employer.company.name === "Plattr Tech Studio");
     expect(plattr).toHaveLength(1);
-    expect(plattr[0].roles).toHaveLength(2);
+    expect(plattr[0].period).toBe("January 2024 - May 2025");
+    expect(plattr[0].roles).toHaveLength(1);
+    expect(plattr[0].roles[0].department).toBe("Research & Development");
+  });
+
+  test("no Full Stack Developer employment or transition is published", () => {
+    expect(allRoles.some((role) => /full[- ]?stack/i.test(role.title))).toBe(false);
+    const text = collectStrings([profile, experience, achievements]).join(" ");
+    expect(text).not.toMatch(/full[- ]?stack/i);
+    expect(text).not.toMatch(/December 2023 - June 2024|June 2024 - May 2025|July 2023/);
+  });
+
+  test("the internship starts in June 2023 and is kept out of full-time totals", () => {
+    const intern = allRoles.find((role) => role.type === "Internship");
+    expect(intern.startDate).toBe("2023-06");
+    expect(intern.period).toBe("June 2023 - December 2023");
+    expect(fullTimeRoles).toHaveLength(2);
+    expect(fullTimeRoles.every((role) => role.type === "Full-time")).toBe(true);
+    // Counting from the internship would add six months; the full-time count must not.
+    const asOf = new Date(profile.experienceAsOf);
+    expect(fullTimeMonthsAsOf(asOf)).toBe(35);
+  });
+
+  test("experience wording never claims more than full-time employment supports", () => {
+    const months = fullTimeMonthsAsOf(new Date(profile.experienceAsOf));
+    // Below 36 months, so the site says "nearly 3" and not "3" or "3+".
+    expect(months).toBeLessThan(36);
+    expect(months).toBeGreaterThanOrEqual(33);
+    expect(profile.experienceYears.professional).toBe("Nearly 3");
+    const text = collectStrings([profile, achievements]).join(" ");
+    expect(text).not.toMatch(/(?<!nearly )(?<!Nearly )\b3\+? years of (professional|software)/i);
+  });
+
+  test("Plattr experience lists the supplied technologies", () => {
+    const plattr = allRoles.find((role) => role.id === "plattr-react-native");
+    expect(plattr.technologies).toEqual([
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "JavaScript",
+      "Redux",
+      "REST APIs",
+      "NativeWind",
+    ]);
+    expect(plattr.responsibilities).toHaveLength(4);
   });
 
   test("education dates are correct", () => {
@@ -231,9 +302,10 @@ describe("SEO data", () => {
     const home = seo.routes.find((route) => route.path === "/");
     expect(home.title).toBe("Aakash Srinivasan | React Native Mobile Engineer");
     expect(home.description).toMatch(
-      /^React Native Mobile Engineer with 3 years of software experience, including 2\.5\+ years/
+      /^React Native Mobile Engineer with nearly 3 years of software experience, including 2\.5\+ years/
     );
     expect(home.description).not.toMatch(/3\+ years/);
+    expect(person.description).toBe(home.description);
   });
 
   test("structured data links match the profile", () => {

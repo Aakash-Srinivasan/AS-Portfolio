@@ -30,7 +30,7 @@ export default function Experience() {
       <PageHeader
         eyebrow="Experience"
         title="Professional experience"
-        lead={`${profile.experienceYears.professional} years of professional software development, including ${profile.experienceYears.reactNative} years of dedicated React Native development across healthcare, communication, e-commerce, workflow, and document scanning products.`}
+        lead={`${profile.experienceYears.professional} years of professional software development, including ${profile.experienceYears.reactNative} years of cross-platform React Native development across healthcare, communication, e-commerce, workflow, and document scanning products. The internship is listed separately and is not counted in these figures.`}
       />
 
       <ol className="timeline" aria-label="Work history, most recent first">
@@ -61,6 +61,10 @@ export default function Experience() {
                     </h3>
                     <p className="role__meta">
                       <span className="timeline__period">{role.period}</span>
+                      <span>
+                        {role.type}
+                        {role.department ? `, ${role.department}` : ""}
+                      </span>
                       <span className="timeline__place">
                         <FiMapPin aria-hidden="true" /> {role.location}
                       </span>
@@ -73,6 +77,11 @@ export default function Experience() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                  )}
+                  {role.technologies && (
+                    <p className="timeline__summary timeline__tech">
+                      <strong>Technologies:</strong> {role.technologies.join(", ")}
+                    </p>
                   )}
                 </section>
               ))}

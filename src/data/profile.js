@@ -12,10 +12,16 @@ export const profile = {
     "I build iOS and Android apps with React Native, with a focus on digital healthcare, AI integration, and secure mobile workflows.",
   // Longer summary, used on About and the resume.
   intro:
-    "I am a software engineer with 3 years of professional experience, including 2.5+ years of dedicated React Native development. I build iOS and Android applications for digital healthcare, team communication, e-commerce, workflow, and document scanning products, and I work across API integration, native SDKs, mobile security, testing, and release preparation.",
-  // As of December 2026. Update these when the dates in experience.js move on.
+    "I am a React Native mobile software engineer with nearly 3 years of professional software development experience, including 2.5+ years of cross-platform mobile application development for iOS and Android. I have experience with TypeScript, enterprise digital healthcare, AI-powered workflows, native SDK integrations, mobile security, REST APIs, automated testing, and CI/CD.",
+  // Wording as of December 2026. Counted from full-time employment only (the
+  // internship is excluded) and kept below three years until that is reached on
+  // the dates in experience.js; src/__tests__/data.test.js checks this. Update
+  // both values together when the dates move on (the full-time count passes
+  // three years in January 2027).
+  experienceAsOf: "2026-12-21",
   experienceYears: {
-    professional: "3",
+    professional: "Nearly 3",
+    professionalInline: "nearly 3",
     reactNative: "2.5+",
   },
   location: "Thiruchengode, Tamil Nadu, India",

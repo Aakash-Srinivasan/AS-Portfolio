@@ -79,7 +79,7 @@ export default function Resume() {
                   <div className="resume__entry-head">
                     <h4>{role.title}</h4>
                     <span>
-                      {role.period}, {role.location}
+                      {role.period}, {role.city}
                     </span>
                   </div>
                   {role.responsibilities.length > 0 ? (
@@ -90,6 +90,11 @@ export default function Resume() {
                     </ul>
                   ) : (
                     <p>{role.summary}</p>
+                  )}
+                  {role.technologies && (
+                    <p className="resume__tech">
+                      <strong>Technologies:</strong> {role.technologies.join(", ")}
+                    </p>
                   )}
                 </div>
               ))}

@@ -48,7 +48,8 @@ describe("routing", () => {
     const nav = screen.getByRole("navigation", { name: "Primary" });
     await userEvent.click(within(nav).getByRole("link", { name: "Experience" }));
     expect(await headingNamed("Professional experience")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Full Stack Developer" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Software Development Intern" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Full Stack/ })).not.toBeInTheDocument();
   });
 
   test("the TeleMedix case study renders its ten sections and the architecture caveat", async () => {
@@ -155,21 +156,25 @@ describe("page content", () => {
     );
   });
 
-  test("experience page shows both Plattr roles under one employer with exact dates", async () => {
+  test("experience page shows Plattr as one React Native role with the official dates", async () => {
     renderAt("/experience");
     await headingNamed("Professional experience");
     const employers = screen.getAllByRole("article");
+    // Three employers plus the Education card.
     expect(employers).toHaveLength(4);
     const plattr = employers.find((card) => /Plattr Tech Studio/.test(card.textContent));
     expect(within(plattr).getByRole("heading", { level: 3, name: "React Native Developer" })).toBeInTheDocument();
-    expect(within(plattr).getByRole("heading", { level: 3, name: "Full Stack Developer" })).toBeInTheDocument();
-    expect(plattr).toHaveTextContent("June 2024 - May 2025");
-    expect(plattr).toHaveTextContent("December 2023 - June 2024");
-    expect(plattr).toHaveTextContent("Remote");
+    expect(within(plattr).getAllByRole("heading", { level: 3 }).filter((h) => /Developer/.test(h.textContent))).toHaveLength(1);
+    expect(plattr).not.toHaveTextContent(/Full Stack/);
+    expect(plattr).toHaveTextContent("January 2024 - May 2025");
+    expect(plattr).toHaveTextContent("Full-time, Research & Development");
+    expect(plattr).toHaveTextContent("Madurai, Tamil Nadu, India");
+    expect(plattr).toHaveTextContent("Technologies: React Native, Expo, TypeScript, JavaScript, Redux, REST APIs, NativeWind");
     const pratian = employers.find((card) => /PRATIAN/.test(card.textContent));
-    expect(pratian).toHaveTextContent("Intern");
-    expect(pratian).toHaveTextContent("July 2023 - December 2023");
-    expect(pratian).toHaveTextContent("Bengaluru");
+    expect(pratian).toHaveTextContent("Software Development Intern");
+    expect(pratian).toHaveTextContent("Internship");
+    expect(pratian).toHaveTextContent("June 2023 - December 2023");
+    expect(pratian).toHaveTextContent("Bengaluru, Karnataka, India");
   });
 
   test("Expense Tracker has its own page with repository and article links", async () => {
@@ -228,7 +233,9 @@ describe("page content", () => {
     renderAt("/about");
     await headingNamed("Background and expertise");
     expect(screen.getByRole("img", { name: "Portrait of Aakash Srinivasan" })).toBeInTheDocument();
-    expect(screen.getByText(/2\.5\+ years of dedicated React Native development/)).toBeInTheDocument();
+    expect(screen.getByText(/nearly 3 years of professional experience, including 2\.5\+ years of cross-platform mobile development/)).toBeInTheDocument();
+    expect(screen.queryByText(/Full\s?Stack Developer/)).not.toBeInTheDocument();
+    expect(screen.getByText(/software development internship at PRATIAN Technologies/)).toBeInTheDocument();
   });
 
   test("Home is compact: four stats and the primary actions come first", async () => {

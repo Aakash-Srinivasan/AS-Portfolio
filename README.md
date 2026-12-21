@@ -40,7 +40,7 @@ All content is data, not JSX. Counts on the Home page (client projects, personal
 | File | Contents |
 |---|---|
 | `src/data/profile.js` | Name, title, email, social links, location, companies |
-| `src/data/experience.js` | Roles and early career |
+| `src/data/experience.js` | Single source for employment history: employers, roles, dates, employment type. Experience totals exclude the internship |
 | `src/data/projects.js` | All projects: group, categories, links, media, status |
 | `src/data/telemedix.js` | TeleMedix page content |
 | `src/data/caseStudies.js` | The five case studies |

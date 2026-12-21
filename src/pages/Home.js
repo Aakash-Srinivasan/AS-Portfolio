@@ -119,7 +119,7 @@ export default function Home() {
                 {currentRole.title}, {currentEmployer.company.name}
               </p>
               <p className="snapshot__meta">
-                <FiMapPin aria-hidden="true" /> {currentRole.location}, since May 2025
+                <FiMapPin aria-hidden="true" /> {currentRole.city}, since May 2025
               </p>
             </div>
           </aside>

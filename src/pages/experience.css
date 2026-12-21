@@ -81,6 +81,10 @@
   color: var(--text-secondary);
 }
 
+.timeline__tech {
+  margin-top: 0.9rem;
+}
+
 .timeline__subhead {
   margin: 1.25rem 0 0.6rem;
   font-size: 0.8rem;

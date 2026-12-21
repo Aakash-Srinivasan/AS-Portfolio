@@ -76,10 +76,10 @@ export default function About() {
           <h2 id="bio-title">About me</h2>
           <p>
             I am {profile.name}, a software engineer with{" "}
-            {profile.experienceYears.professional} years of professional experience,
-            including {profile.experienceYears.reactNative} years of dedicated React
-            Native development. I started in full stack development and moved into
-            mobile, and I hold a {profile.education.degree} from{" "}
+            {profile.experienceYears.professionalInline} years of professional
+            experience, including {profile.experienceYears.reactNative} years of
+            cross-platform mobile development for iOS and Android with React Native.
+            I hold a {profile.education.degree} from{" "}
             {profile.education.institution}.
           </p>
           <p>
@@ -88,10 +88,11 @@ export default function About() {
             fixing bugs and delivering features for Actavivo, a client application
             already in production, and then moved to TeleMedix, an AI-enabled digital
             healthcare platform, where I contribute as part of the mobile development
-            team. Before that, I worked at {companies.plattr.name}, first as a Full
-            Stack Developer and then as a React Native Developer, building client
-            applications and deepening my experience in UI development and API
-            integration.
+            team. Before that, I worked at {companies.plattr.name} as a React Native
+            Developer in Research &amp; Development, building client applications
+            and deepening my experience in UI development and API integration. I
+            began my career with a software development internship at{" "}
+            {companies.pratian.name}.
           </p>
           <p>
             I am comfortable owning the React Native application lifecycle end to end:

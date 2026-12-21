@@ -29,7 +29,7 @@ export const achievements = [
   {
     id: "experience",
     title: `${stats.professionalYears} years of professional software development`,
-    detail: `Full stack and mobile roles, including ${stats.reactNativeYears} years of dedicated React Native development.`,
+    detail: `Full-time mobile roles, including ${stats.reactNativeYears} years of cross-platform React Native development.`,
   },
   {
     id: "healthcare",
