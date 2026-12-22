@@ -1,6 +1,6 @@
 import seo from "../data/seo.json";
 import person from "../data/person.json";
-import { profile } from "../data/profile";
+import { profile, RESUME_PDF_PATH } from "../data/profile";
 import { projects, clientProjects, personalProjects } from "../data/projects";
 import { articles, ARTICLE_CATEGORIES, plannedArticleTopics } from "../data/articles";
 import { caseStudies } from "../data/caseStudies";
@@ -263,6 +263,20 @@ describe("employment history", () => {
   test("does not describe all experience as mobile-only", () => {
     const text = collectStrings([profile, achievements]).join(" ");
     expect(text).not.toMatch(/3\+? years of professional mobile/i);
+  });
+});
+
+describe("resume download", () => {
+  // A missing file is not a build error: the host answers with the app shell and
+  // visitors see "Page Not Found". This catches a deleted or renamed PDF.
+  test("the linked PDF exists under public/ with the same name and is a PDF", () => {
+    const fs = require("fs");
+    const path = require("path");
+    const folder = path.join(process.cwd(), "public", path.dirname(RESUME_PDF_PATH));
+    // readdirSync compares names exactly, even on a case-insensitive disk.
+    expect(fs.readdirSync(folder)).toContain(path.basename(RESUME_PDF_PATH));
+    const file = fs.readFileSync(path.join(folder, path.basename(RESUME_PDF_PATH)));
+    expect(file.subarray(0, 5).toString()).toBe("%PDF-");
   });
 });
 

@@ -11,9 +11,15 @@
 
 const fs = require("fs");
 const path = require("path");
+const { checkResume } = require("./checkResume");
 
 const root = path.resolve(__dirname, "..");
 const buildDir = path.join(root, "build");
+
+// First, so a bad resume fails the build before anything else is written.
+const resume = checkResume(root, buildDir);
+console.log(`postbuild: resume OK (${resume.resumePath}, ${resume.bytes} bytes)`);
+
 const seo = JSON.parse(fs.readFileSync(path.join(root, "src/data/seo.json"), "utf8"));
 const person = JSON.parse(fs.readFileSync(path.join(root, "src/data/person.json"), "utf8"));
 const template = fs.readFileSync(path.join(buildDir, "index.html"), "utf8");
